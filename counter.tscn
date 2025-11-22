@@ -1,0 +1,112 @@
+[gd_scene load_steps=11 format=3 uid="uid://bsukwm4qwc3nt"]
+
+[ext_resource type="Script" uid="uid://5mi1wus3wtrv" path="res://counter.gd" id="1_wcxvy"]
+[ext_resource type="StyleBox" uid="uid://w4i3e4f1axpm" path="res://Styles/add_normal.tres" id="2_xsn3b"]
+[ext_resource type="StyleBox" uid="uid://j4044ix7s18v" path="res://Styles/add_hover.tres" id="3_br5gr"]
+[ext_resource type="StyleBox" uid="uid://c6o5x1tlsw75x" path="res://Styles/add_pressed.tres" id="3_cr1nf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr1nf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20784314, 0.101960786, 0.101960786, 0.6)
+corner_radius_top_left = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpeqr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.30588236, 0.101960786, 0.101960786, 0.7529412)
+corner_radius_top_left = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85kp1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.30588236, 0.101960786, 0.101960786, 0.6)
+corner_radius_top_left = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_85kp1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fso8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xsn3b"]
+
+[node name="Counter" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wcxvy")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="SubtractButton" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_cr1nf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qpeqr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_85kp1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_85kp1")
+text = "-1"
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fso8")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="Label" type="Label" parent="HBoxContainer/PanelContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+text = "0"
+horizontal_alignment = 1
+
+[node name="DragRect" type="ColorRect" parent="HBoxContainer/PanelContainer"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_vertical = 0
+color = Color(0.23921569, 0.23921569, 0.23921569, 0.21568628)
+
+[node name="AddButton" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_xsn3b")
+theme_override_styles/pressed = ExtResource("3_cr1nf")
+theme_override_styles/hover = ExtResource("3_br5gr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xsn3b")
+text = "+1"
+
+[connection signal="pressed" from="HBoxContainer/SubtractButton" to="." method="_on_subtract_button_pressed"]
+[connection signal="gui_input" from="HBoxContainer/PanelContainer/DragRect" to="." method="_on_color_rect_gui_input"]
+[connection signal="pressed" from="HBoxContainer/AddButton" to="." method="_on_add_button_pressed"]
